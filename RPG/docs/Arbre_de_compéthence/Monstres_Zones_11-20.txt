@@ -1,0 +1,197 @@
+================================================================================
+                    MONSTRES DES ZONES 11-20
+                         RPG Console - Version 2.0
+================================================================================
+
+DATE: Mars 2026
+STATUT: Concept complet
+
+================================================================================
+                        STRUCTURE GENERALE
+================================================================================
+
+ZONE 11: SPECIALE - Boss Slime Titan uniquement
+- Combat contre Slime Titan (niveau 100)
+- Victoire → Passage direct en Zone 12 + Niveau 110
+- Deblocage de l'Arbre de Competences
+
+ZONES 12-20: NORMALES - 3 monstres par zone
+- Monstre 1: Faible (apparait souvent)
+- Monstre 2: Moyen (apparait moyennement)
+- Monstre 3: Fort/Boss (apparait rarement)
+
+================================================================================
+                        ZONE 11: ANTRE DU SLIME TITAN
+================================================================================
+
+NIVEAU: 100 (Boss de transition)
+NOM: Antre du Slime Titan
+
+MONSTRE UNIQUE:
+1. SLIME TITAN (Boss)
+   - PV: 20,000
+   - ATQ: 180
+   - DEF: 80
+   - XP: 10,000
+   - Competences:
+     * Absorption: -30% degats recus
+     * Regeneration: +3% PV max par tour
+     * Ecrasement: 30% chance stun 1 tour
+   - Division: 2 Slimes Geants → 4 Slimes normaux
+
+RECOMPENSES VICTOIRE:
+- 10,000 XP (passage niveau 110 direct)
+- 3,000 gold
+- 1 Equipement Mythique garanti
+- Deblocage Arbre de Competences
+- Acces Zone 12
+
+================================================================================
+                        ZONE 12: MARAIS TOXIQUE
+================================================================================
+
+NIVEAUX: 110-120
+THEME: Poison, Toxicite, Marais
+
+MONSTRES:
+
+1. CRAPAUD VENIMEUX (Faible - 50% apparition)
+   - PV: 3,500
+   - ATQ: 140
+   - DEF: 50
+   - XP: 120
+   - Competences:
+     * Crachat toxique: 40% chance poison (5% PV max, 2 tours)
+     * Saut: 20% chance esquive
+
+2. SERPENT DES MARAIS (Moyen - 35% apparition)
+   - PV: 4,500
+   - ATQ: 160
+   - DEF: 60
+   - XP: 150
+   - Competences:
+     * Morsure venimeuse: Applique poison garanti (8% PV max, 3 tours)
+     * Constriction: Reduit ATQ joueur de 20% pendant 2 tours
+
+3. HYDRE TOXIQUE (Fort/Boss - 15% apparition)
+   - PV: 8,000
+   - ATQ: 200
+   - DEF: 80
+   - XP: 300
+   - Competences:
+     * 3 tetes: Attaque 3 fois par tour
+     * Souffle toxique: Poison sur tous les joueurs (10% PV max, 3 tours)
+     * Regeneration: +5% PV max par tour si poison actif sur joueur
+
+================================================================================
+                        ZONE 13: FORET PETRIFIEE
+================================================================================
+
+NIVEAUX: 120-130
+THEME: Petrification, Pierre, Nature corrompue
+
+MONSTRES:
+
+1. ARBRE VIVANT (Faible - 50% apparition)
+   - PV: 4,000
+   - ATQ: 150
+   - DEF: 70
+   - XP: 130
+   - Competences:
+     * Racines: 30% chance immobiliser 1 tour
+     * Ecorce dure: -20% degats recus
+
+2. GARGOUILLE (Moyen - 35% apparition)
+   - PV: 5,000
+   - ATQ: 170
+   - DEF: 90
+   - XP: 160
+   - Competences:
+     * Vol: 25% chance esquive
+     * Griffes de pierre: Ignore 20% DEF joueur
+
+3. BASILIC ANCIEN (Fort/Boss - 15% apparition)
+   - PV: 9,000
+   - ATQ: 210
+   - DEF: 100
+   - XP: 320
+   - Competences:
+     * Regard petrifiant: 40% chance petrifier 2 tours
+     * Poison mortel: Applique poison (12% PV max, 4 tours)
+     * Ecailles: -30% degats recus
+
+================================================================================
+                        ZONE 14: DESERT DE CENDRES
+================================================================================
+
+NIVEAUX: 130-140
+THEME: Feu, Cendres, Chaleur
+
+MONSTRES:
+
+1. SCORPION DE FEU (Faible - 50% apparition)
+   - PV: 4,500
+   - ATQ: 160
+   - DEF: 60
+   - XP: 140
+   - Competences:
+     * Dard enflamme: 35% chance brulure (5% PV max, 2 tours)
+     * Carapace: -15% degats recus
+
+2. ELEMENTAIRE DE CENDRE (Moyen - 35% apparition)
+   - PV: 5,500
+   - ATQ: 180
+   - DEF: 70
+   - XP: 170
+   - Competences:
+     * Nuage de cendres: Reduit precision joueur (-20% ATQ, 2 tours)
+     * Forme etheree: 30% chance esquive
+
+3. PHARAON MAUDIT (Fort/Boss - 15% apparition)
+   - PV: 10,000
+   - ATQ: 220
+   - DEF: 110
+   - XP: 340
+   - Competences:
+     * Malediction: Bloque potions pendant 3 tours
+     * Invocation: Invoque 2 Momies (2,000 PV chacune)
+     * Sceptre de feu: Brulure garantie (8% PV max, 3 tours)
+
+================================================================================
+                        ZONE 15: CATACOMBES OUBLIEES
+================================================================================
+
+NIVEAUX: 140-150
+THEME: Morts-vivants, Magie noire, Necromance
+
+MONSTRES:
+
+1. SQUELETTE ANCIEN (Faible - 50% apparition)
+   - PV: 5,000
+   - ATQ: 170
+   - DEF: 80
+   - XP: 150
+   - Competences:
+     * Resurrection: 20% chance revivre avec 30% PV
+     * Attaque osseuse: Ignore 15% DEF joueur
+
+2. AME PERDUE (Moyen - 35% apparition)
+   - PV: 6,000
+   - ATQ: 190
+   - DEF: 60
+   - XP: 180
+   - Competences:
+     * Forme spectrale: 40% chance esquive
+     * Drain de vie: Vol de vie 20%
+     * Immunite physique: -40% degats physiques recus
+
+3. ARCHIMAGE LICHE (Fort/Boss - 15% apparition)
+   - PV: 12,000
+   - ATQ: 240
+   - DEF: 120
+   - XP: 360
+   - Competences:
+     * Magie noire: Attaque tous les joueurs (70% degats)
+     * Invocation: Invoque 3 Squelettes Anciens
+     * Phylactere: Survie a 1 PV (1 fois), puis regenere 50% PV
+     * Drain massif: Vol de vie 30%

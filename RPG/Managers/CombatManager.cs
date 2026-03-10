@@ -113,7 +113,7 @@ namespace RPGConsoleV16.Managers
 
                 if (j.ToursPetrifie > 0)
                 {
-                    Console.WriteLine(">>> Tu es pétrifié et ne peux pas agir !");
+                    Console.WriteLine(">>> Tu es petrifie et ne peux pas agir !");
                     j.ToursPetrifie--;
                     Thread.Sleep(800);
 
@@ -125,7 +125,7 @@ namespace RPGConsoleV16.Managers
                             bool p = false;
                             int d = m.Attaquer(j, ref p);
                             int degatsReels = j.SubirDegats(d);
-                            Console.WriteLine($"{m.Nom} t'inflige {degatsReels} dégâts !");
+                            Console.WriteLine($"{m.Nom} t'inflige {degatsReels} degats !");
                             Thread.Sleep(500);
                         }
                     }
@@ -168,7 +168,7 @@ namespace RPGConsoleV16.Managers
                             bool p = false;
                             int d = m.Attaquer(j, ref p);
                             int degatsReels = j.SubirDegats(d);
-                            Console.WriteLine($"{m.Nom} t'inflige {degatsReels} dégâts !");
+                            Console.WriteLine($"{m.Nom} t'inflige {degatsReels} degats !");
                             Thread.Sleep(500);
 
                             if (j.Vie <= 0)
@@ -191,8 +191,13 @@ namespace RPGConsoleV16.Managers
                         int g = LireChoix(1, 2);
                         if (g == 1)
                         {
+<<<<<<< Updated upstream
                             int degatsReels = guerr.Attaquer(cible, _rnd);
                             Console.WriteLine($"Tu infliges {degatsReels} dégâts à {cible.Nom}");
+=======
+                            int degatsReels = guerr.AttaquerGuerrier(cible, _rnd);
+                            Console.WriteLine($"Tu infliges {degatsReels} degats a {cible.Nom}");
+>>>>>>> Stashed changes
 
                             if (cible.Vie <= 0)
                                 GererMort(j, cible, monstres, ref rejouer, ref xpTotalCombat, ref potionsSoinTrouvees, ref potionsRageTrouvees, equipementsTrouves);
@@ -214,7 +219,7 @@ namespace RPGConsoleV16.Managers
                         if (s == 1)
                         {
                             int degatsReels = mage.MagieDegats(cible, _rnd);
-                            Console.WriteLine($"Tu infliges {degatsReels} dégâts à {cible.Nom}");
+                            Console.WriteLine($"Tu infliges {degatsReels} degats a {cible.Nom}");
                             
                             if (cible.Vie <= 0)
                                 GererMort(j, cible, monstres, ref rejouer, ref xpTotalCombat, ref potionsSoinTrouvees, ref potionsRageTrouvees, equipementsTrouves);
@@ -237,7 +242,7 @@ namespace RPGConsoleV16.Managers
                         if (j is Assassin assassin)
                         {
                             int degatsReels = assassin.AttaquerAvecVol(cible, _rnd);
-                            Console.WriteLine($"Tu infliges {degatsReels} dégâts à {cible.Nom}");
+                            Console.WriteLine($"Tu infliges {degatsReels} degats a {cible.Nom}");
 
                             if (cible.Vie <= 0)
                                 GererMort(j, cible, monstres, ref rejouer, ref xpTotalCombat, ref potionsSoinTrouvees, ref potionsRageTrouvees, equipementsTrouves);
@@ -245,7 +250,7 @@ namespace RPGConsoleV16.Managers
                         else if (j is Archer a)
                         {
                             int degatsReels = a.AttaquerArcher(cible, _rnd);
-                            Console.WriteLine($"Tu infliges {degatsReels} dégâts à {cible.Nom}");
+                            Console.WriteLine($"Tu infliges {degatsReels} degats a {cible.Nom}");
 
                             if (cible.Vie <= 0)
                                 GererMort(j, cible, monstres, ref rejouer, ref xpTotalCombat, ref potionsSoinTrouvees, ref potionsRageTrouvees, equipementsTrouves);
@@ -253,7 +258,7 @@ namespace RPGConsoleV16.Managers
                         else
                         {
                             int degatsReels = j.Attaquer(cible, _rnd);
-                            Console.WriteLine($"Tu infliges {degatsReels} dégâts à {cible.Nom}");
+                            Console.WriteLine($"Tu infliges {degatsReels} degats a {cible.Nom}");
 
                             if (cible.Vie <= 0)
                                 GererMort(j, cible, monstres, ref rejouer, ref xpTotalCombat, ref potionsSoinTrouvees, ref potionsRageTrouvees, equipementsTrouves);
@@ -265,7 +270,7 @@ namespace RPGConsoleV16.Managers
                     bool familierVivant = monstres.Any(m => m is FamilierMaudit);
                     if (j.ToursPotionsBloquees > 0 || familierVivant)
                     {
-                        Console.WriteLine(">>> Une compétence ennemie bloque tes potions !");
+                        Console.WriteLine(">>> Une competence ennemie bloque tes potions !");
                         Thread.Sleep(800);
                         continue;
                     }
@@ -309,7 +314,7 @@ namespace RPGConsoleV16.Managers
                     {
                         bouclierActif = true;
                         Console.WriteLine("\n>>> Le bouclier du Guerrier brille !");
-                        Console.WriteLine(">>> Toutes les attaques sont bloquées ce tour !");
+                        Console.WriteLine(">>> Toutes les attaques sont bloquees ce tour !");
                         g.BouclierActif = false; // Désactive après utilisation
                         Thread.Sleep(1000);
                     }
@@ -355,7 +360,7 @@ namespace RPGConsoleV16.Managers
                             }
 
                             int degatsReels = j.SubirDegats(d);
-                            Console.WriteLine($"{m.Nom} t'inflige {degatsReels} dégâts !");
+                            Console.WriteLine($"{m.Nom} t'inflige {degatsReels} degats !");
                         }
 
                         Thread.Sleep(400);

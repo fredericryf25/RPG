@@ -732,19 +732,20 @@ namespace RPGConsoleV16.UI
             while (true)
             {
                 Console.Clear();
-                AfficherEntete("INVENTAIRE");
-                Console.WriteLine($"  Classe : {j.Classe}");
-                Console.WriteLine($"  Vie    : {j.Vie}/{j.VieMax}");
-                Console.WriteLine($"  Degats : {j.Degats}");
-                Console.WriteLine($"  Defense: {j.Defense}");
-                Console.WriteLine($"  Niveau : {j.Niveau}");
-                Console.WriteLine($"  XP     : {j.XP}/100");
-                Console.WriteLine($"  Or     : {j.Gold}");
-                AfficherSeparateur();
-                Console.WriteLine($"  Potions soin : {j.PotionsSoin}/{j.MaxPotionsSoin}");
-                Console.WriteLine($"  Potions rage : {j.PotionsRage}/{j.MaxPotionsRage}");
-                AfficherSeparateur();
-                Console.WriteLine("  EQUIPEMENT ACTUEL:");
+                Console.WriteLine("===== INVENTAIRE =====\n");
+                Console.WriteLine($"Classe : {j.Classe}");
+                Console.WriteLine($"Niveau : {j.Niveau}");
+                Console.WriteLine($"PV : {j.Vie}/{j.VieMax}");
+                Console.WriteLine($"Degats : {j.Degats}");
+                Console.WriteLine($"Defense : {j.Defense}");
+                Console.WriteLine($"XP : {j.XP}/100");
+                Console.WriteLine($"Or : {j.Gold}");
+                Console.WriteLine();
+                Console.WriteLine($"Potions de soin : {j.PotionsSoin}/{j.MaxPotionsSoin}");
+                Console.WriteLine($"Potions de rage : {j.PotionsRage}/{j.MaxPotionsRage}");
+                
+                Console.WriteLine();
+                Console.WriteLine("EQUIPEMENT ACTUEL:");
                 Console.WriteLine();
                 
                 // Arme
@@ -752,7 +753,7 @@ namespace RPGConsoleV16.UI
                 {
                     string classeArme = j.ArmeEquipee.GetClasseCorrespondante();
                     string bonusArme = j.ArmeEquipee.GetBonusClasseTexte();
-                    Console.Write($"  Arme      : [{j.ArmeEquipee.GetCouleurRarete()}] {j.ArmeEquipee.Nom}");
+                    Console.Write($"Arme      : [{j.ArmeEquipee.GetCouleurRarete()}] {j.ArmeEquipee.Nom}");
                     if (!string.IsNullOrEmpty(classeArme))
                     {
                         Console.Write($" (Classe: {classeArme}");
@@ -772,7 +773,7 @@ namespace RPGConsoleV16.UI
                 {
                     string classeArmure = j.ArmureEquipee.GetClasseCorrespondante();
                     string bonusArmure = j.ArmureEquipee.GetBonusClasseTexte();
-                    Console.Write($"  Armure    : [{j.ArmureEquipee.GetCouleurRarete()}] {j.ArmureEquipee.Nom}");
+                    Console.Write($"Armure    : [{j.ArmureEquipee.GetCouleurRarete()}] {j.ArmureEquipee.Nom}");
                     if (!string.IsNullOrEmpty(classeArmure))
                     {
                         Console.Write($" (Classe: {classeArmure}");
@@ -784,7 +785,7 @@ namespace RPGConsoleV16.UI
                 }
                 else
                 {
-                    Console.WriteLine("  Armure    : Aucune");
+                    Console.WriteLine("Armure    : Aucune");
                 }
                 
                 // Accessoire
@@ -792,7 +793,7 @@ namespace RPGConsoleV16.UI
                 {
                     string classeAccessoire = j.AccessoireEquipe.GetClasseCorrespondante();
                     string bonusAccessoire = j.AccessoireEquipe.GetBonusClasseTexte();
-                    Console.Write($"  Accessoire: [{j.AccessoireEquipe.GetCouleurRarete()}] {j.AccessoireEquipe.Nom}");
+                    Console.Write($"Accessoire: [{j.AccessoireEquipe.GetCouleurRarete()}] {j.AccessoireEquipe.Nom}");
                     if (!string.IsNullOrEmpty(classeAccessoire))
                     {
                         Console.Write($" (Classe: {classeAccessoire}");
@@ -804,16 +805,22 @@ namespace RPGConsoleV16.UI
                 }
                 else
                 {
-                    Console.WriteLine("  Accessoire: Aucun");
+                    Console.WriteLine("Accessoire: Aucun");
                 }
                 
-                AfficherSeparateur();
                 Console.WriteLine();
+<<<<<<< Updated upstream
                 Console.WriteLine($"  1. Voir la classe");
                 Console.WriteLine($"  2. Gerer l'equipement ({j.Inventaire.Count} objets)");
                 Console.WriteLine($"  3. Quitter");
                 Console.WriteLine();
                 AfficherLigneFin();
+=======
+                Console.WriteLine($"1. Voir la classe");
+                Console.WriteLine($"2. Gerer l'equipement ({j.Inventaire.Count} objets)");
+                Console.WriteLine($"3. Statistiques");
+                Console.WriteLine($"4. Quitter");
+>>>>>>> Stashed changes
 
                 int c = LireChoix(1, 3);
                 if (c == 1)
@@ -2471,5 +2478,112 @@ namespace RPGConsoleV16.UI
                 Console.ReadKey(true);
             }
         }
+<<<<<<< Updated upstream
+=======
+
+        private void AfficherStatistiques(Joueur j)
+        {
+            Console.Clear();
+            Console.WriteLine("===== STATISTIQUES =====\n");
+            
+            Console.WriteLine("COMBAT:");
+            Console.WriteLine($"  Ennemis tues     : {j.TotalEnnemiesTues}");
+            Console.WriteLine($"  Combats gagnes   : {j.TotalCombatsGagnes}");
+            Console.WriteLine($"  Morts            : {j.TotalMorts}");
+            Console.WriteLine($"  Coups portes     : {j.TotalCoupsPortes}");
+            Console.WriteLine($"  Coups critiques  : {j.TotalCoupsCritiques}");
+            
+            if (j.TotalCoupsPortes > 0)
+            {
+                double tauxCrit = (double)j.TotalCoupsCritiques / j.TotalCoupsPortes * 100;
+                Console.WriteLine($"  Taux de critique : {tauxCrit:F1}%");
+            }
+            
+            Console.WriteLine();
+            Console.WriteLine("DEGATS:");
+            Console.WriteLine($"  Degats infliges  : {j.TotalDegatsInfliges:N0}");
+            Console.WriteLine($"  Degats recus     : {j.TotalDegatsRecus:N0}");
+            
+            if (j.TotalCombatsGagnes > 0)
+            {
+                Console.WriteLine($"  Moyenne degats/combat : {j.TotalDegatsInfliges / j.TotalCombatsGagnes:N0}");
+            }
+            
+            Console.WriteLine();
+            Console.WriteLine("CONSOMMABLES:");
+            Console.WriteLine($"  Potions soin utilisees : {j.TotalPotionsSoinUtilisees}");
+            Console.WriteLine($"  Potions rage utilisees : {j.TotalPotionsRageUtilisees}");
+            
+            Console.WriteLine();
+            Console.WriteLine("ECONOMIE:");
+            Console.WriteLine($"  Or gagne            : {j.TotalOrGagne:N0}");
+            Console.WriteLine($"  Or depense          : {j.TotalOrDepense:N0}");
+            Console.WriteLine($"  Or actuel           : {j.Gold:N0}");
+            Console.WriteLine($"  Equipements trouves : {j.TotalEquipementsTrouves}");
+            
+            Console.WriteLine("\nAppuie pour revenir...");
+            Console.ReadKey(true);
+        }
+
+        public void AfficherGuideConsole()
+        {
+            string cheminGuide = "GUIDE_JOUEUR.md";
+            
+            if (!File.Exists(cheminGuide))
+            {
+                Console.WriteLine("\n>>> Erreur : Le fichier GUIDE_JOUEUR.md est introuvable !");
+                Console.WriteLine("\nAppuie pour continuer...");
+                Console.ReadKey(true);
+                return;
+            }
+            
+            try
+            {
+                string[] lignes = File.ReadAllLines(cheminGuide);
+                int ligneActuelle = 0;
+                int lignesParPage = 35;
+                int totalPages = (lignes.Length / lignesParPage) + (lignes.Length % lignesParPage > 0 ? 1 : 0);
+                
+                while (true)
+                {
+                    Console.Clear();
+                    Console.WriteLine("GUIDE DU JOUEUR\n");
+                    
+                    // Afficher une page
+                    for (int i = 0; i < lignesParPage && ligneActuelle + i < lignes.Length; i++)
+                    {
+                        Console.WriteLine(lignes[ligneActuelle + i]);
+                    }
+                    
+                    int pageActuelle = (ligneActuelle / lignesParPage) + 1;
+                    Console.WriteLine($"\n--- Page {pageActuelle}/{totalPages} ---");
+                    Console.WriteLine("[Fleche Gauche] Page precedente | [Fleche Droite] Page suivante | [Q] Quitter");
+                    
+                    var touche = Console.ReadKey(true);
+                    
+                    if (touche.Key == ConsoleKey.Q)
+                        break;
+                    else if (touche.Key == ConsoleKey.LeftArrow)
+                    {
+                        // Page précédente
+                        if (ligneActuelle > 0)
+                            ligneActuelle -= lignesParPage;
+                    }
+                    else if (touche.Key == ConsoleKey.RightArrow)
+                    {
+                        // Page suivante
+                        if (ligneActuelle + lignesParPage < lignes.Length)
+                            ligneActuelle += lignesParPage;
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"\n>>> Erreur lors de la lecture : {ex.Message}");
+                Console.WriteLine("\nAppuie pour continuer...");
+                Console.ReadKey(true);
+            }
+        }
+>>>>>>> Stashed changes
     }
 }

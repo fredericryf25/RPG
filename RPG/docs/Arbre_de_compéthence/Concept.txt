@@ -1,0 +1,957 @@
+================================================================================
+                    SYSTEME D'ARBRE DE COMPETENCES
+                         RPG Console - Version 2.0
+================================================================================
+
+DATE: Mars 2026
+AUTEUR: Ryf Frederic
+STATUT: Concept en discussion
+
+================================================================================
+                              VISION GENERALE
+================================================================================
+
+OBJECTIF:
+Ajouter un systeme d'arbre de competences qui se deboloue apres avoir vaincu
+le boss de niveau 100, offrant une nouvelle dimension de progression pour les
+niveaux 101-200.
+
+PHILOSOPHIE:
+- Recompenser les joueurs qui atteignent le niveau 100
+- Creer un "New Game+" avec de nouvelles mecaniques
+- Permettre la personnalisation avancee des classes
+- Donner un objectif long terme (maxer les branches)
+
+================================================================================
+                            DEBLOCAGE DU SYSTEME
+================================================================================
+
+CONDITION:
+✓ Vaincre le Boss de niveau 100
+
+CONSEQUENCES:
+→ Deblocage de l'Arbre de Competences
+→ Acces aux zones 11-20 (niveaux 101-200)
+→ Nouveau menu "Arbre de Competences"
+→ Acces a la Boutique de Competences
+→ Nouveaux defis et quetes
+
+================================================================================
+                        OBTENTION DES POINTS
+================================================================================
+
+1. PAR NIVEAU (101-200)
+   - 1 point tous les 5 niveaux
+   - Total: 20 points via niveaux
+
+2. PAR ACHAT (Boutique de Competences)
+   - Point 1-5   : 500 gold/point
+   - Point 6-10  : 1,000 gold/point
+   - Point 11-15 : 2,000 gold/point
+   - Point 16-20 : 3,000 gold/point
+   - Point 21+   : 5,000 gold/point
+   - Pas de limite d'achat (si assez d'or)
+
+3. PAR QUETES SPECIALES
+   - Quete Zone 11: 1 point
+   - Quete Zone 15: 1 point
+   - Quete Zone 20: 2 points
+   - Total: 4 points via quetes
+
+4. PAR DEFIS DE ZONE
+   - Chaque zone 11-20 a un defi
+   - Defi: Tuer 50 ennemis de la zone
+   - Recompense: 1 point de competence
+   - Total: 10 points via defis (zones 11-20)
+
+MAXIMUM THEORIQUE:
+- Niveaux: 20 points
+- Achats:  Illimite (si assez d'or)
+- Quetes:  4 points
+- Defis:   10 points
+- TOTAL:   34+ points (sans limite si farm d'or)
+
+================================================================================
+                        STRUCTURE DE L'ARBRE
+================================================================================
+
+BRANCHES PAR CLASSE: 3 branches
+NIVEAUX PAR BRANCHE: 15 niveaux
+
+COUT PAR NIVEAU:
+- Niveau 1-5  : 1 point/niveau
+- Niveau 6-10 : 2 points/niveau
+- Niveau 11-14: 3 points/niveau
+- Niveau 15   : 5 points (Ultimate)
+
+TOTAL POUR MAXER 1 BRANCHE: 40 points
+
+PREREQUIS:
+- Doit debloquer les niveaux dans l'ordre
+- Niveau 15 (Ultimate) deblocable uniquement si niveau 14 complete
+
+================================================================================
+                        GUERRIER - BRANCHES
+================================================================================
+
+BRANCHE 1: BERSERK (40 points total)
+------------------------------------------
+Niveau 1  (1pt) : +50 ATQ
+Niveau 2  (1pt) : +25 PV
+Niveau 3  (1pt) : +15 DEF
+Niveau 4  (1pt) : +50 ATQ
+Niveau 5  (1pt) : +25 PV
+Niveau 6  (2pts): +15% Crit
+Niveau 7  (2pts): +50 ATQ
+Niveau 8  (2pts): Rage: +10% ATQ sous 50% PV
+Niveau 9  (2pts): +25 PV
+Niveau 10 (2pts): +15 DEF
+Niveau 11 (3pts): +20% Crit
+Niveau 12 (3pts): Rage II: +1% Crit par 2% PV perdu sous 50%
+Niveau 13 (3pts): +75 ATQ
+Niveau 14 (3pts): +50 PV
+Niveau 15 (5pts): ULTIMATE - Furie du Berserker
+                  - Double les degats pendant 2 tours
+                  - Cooldown: 5 tours
+                  - Perd 20% PV max a l'activation
+
+Stats totales: +275 ATQ, +125 PV, +30 DEF, +35% Crit + passifs
+
+BRANCHE 2: POLYVALENCE (40 points total)
+------------------------------------------
+Niveau 1  (1pt) : +40 ATQ
+Niveau 2  (1pt) : +40 PV
+Niveau 3  (1pt) : +25 DEF
+Niveau 4  (1pt) : +40 ATQ
+Niveau 5  (1pt) : +40 PV
+Niveau 6  (2pts): +25 DEF
+Niveau 7  (2pts): Cooldown bouclier -1 tour
+Niveau 8  (2pts): +40 ATQ
+Niveau 9  (2pts): +40 PV
+Niveau 10 (2pts): +25 DEF
+Niveau 11 (3pts): Regeneration: +2% PV max par tour
+Niveau 12 (3pts): +50 ATQ
+Niveau 13 (3pts): +50 PV
+Niveau 14 (3pts): +30 DEF
+Niveau 15 (5pts): ULTIMATE - Frappe Tourbillon
+                  - Attaque tous les ennemis (70% degats)
+                  - Cooldown: 4 tours
+                  - Reduit DEF ennemis de 20% pendant 2 tours
+
+Stats totales: +210 ATQ, +170 PV, +105 DEF + passifs
+
+BRANCHE 3: INVINCIBLE (40 points total)
+------------------------------------------
+Niveau 1  (1pt) : +30 ATQ
+Niveau 2  (1pt) : +50 PV
+Niveau 3  (1pt) : +30 DEF
+Niveau 4  (1pt) : +30 ATQ
+Niveau 5  (1pt) : +50 PV
+Niveau 6  (2pts): +30 DEF
+Niveau 7  (2pts): Reduction degats: -5%
+Niveau 8  (2pts): +30 ATQ
+Niveau 9  (2pts): +50 PV
+Niveau 10 (2pts): +30 DEF
+Niveau 11 (3pts): Reduction degats: -10% (total -15%)
+Niveau 12 (3pts): +50 ATQ
+Niveau 13 (3pts): +75 PV
+Niveau 14 (3pts): +40 DEF
+Niveau 15 (5pts): ULTIMATE - Volonte Inebranlabl
+                  - 1 fois par combat: Survie a 1 PV
+                  - Puis heal 25% PV max
+                  - Immunite aux degats pendant 1 tour
+
+Stats totales: +170 ATQ, +225 PV, +130 DEF + passifs
+
+================================================================================
+                        MAGE - BRANCHES
+================================================================================
+
+BRANCHE 1: DEBUFFEUR (40 points total)
+------------------------------------------
+Niveau 1  (1pt) : +50 ATQ
+Niveau 2  (1pt) : +25 PV
+Niveau 3  (1pt) : +15 DEF
+Niveau 4  (1pt) : +50 ATQ
+Niveau 5  (1pt) : +25 PV
+Niveau 6  (2pts): +15% Crit
+Niveau 7  (2pts): Chance de geler +10%
+Niveau 8  (2pts): +50 ATQ
+Niveau 9  (2pts): +25 PV
+Niveau 10 (2pts): +15 DEF
+Niveau 11 (3pts): Chance de geler +15% (total +25%)
+Niveau 12 (3pts): +75 ATQ
+Niveau 13 (3pts): +50 PV
+Niveau 14 (3pts): Brulure: 30% chance d'appliquer brulure (5% PV max, 3 tours)
+Niveau 15 (5pts): ULTIMATE - Tempete Elementaire
+                  - Attaque tous les ennemis
+                  - 50% chance geler + 50% chance bruler
+                  - Cooldown: 5 tours
+
+Stats totales: +225 ATQ, +125 PV, +30 DEF + passifs
+
+BRANCHE 2: POLYVALENCE (40 points total)
+------------------------------------------
+Niveau 1  (1pt) : +40 ATQ
+Niveau 2  (1pt) : +40 PV
+Niveau 3  (1pt) : +25 DEF
+Niveau 4  (1pt) : +40 ATQ
+Niveau 5  (1pt) : +40 PV
+Niveau 6  (2pts): +25 DEF
+Niveau 7  (2pts): Resistance: -20% duree debuffs
+Niveau 8  (2pts): +40 ATQ
+Niveau 9  (2pts): +40 PV
+Niveau 10 (2pts): +25 DEF
+Niveau 11 (3pts): Immunite: Immunise a tous les debuffs
+Niveau 12 (3pts): +50 ATQ
+Niveau 13 (3pts): +50 PV
+Niveau 14 (3pts): +30 DEF
+Niveau 15 (5pts): ULTIMATE - Maitre des Potions
+                  - Peut utiliser 2 potions par tour
+                  - Potions +50% efficacite
+                  - Passif permanent
+
+Stats totales: +210 ATQ, +170 PV, +105 DEF + passifs
+
+BRANCHE 3: SOIN (40 points total)
+------------------------------------------
+Niveau 1  (1pt) : +30 ATQ
+Niveau 2  (1pt) : +50 PV
+Niveau 3  (1pt) : +30 DEF
+Niveau 4  (1pt) : +30 ATQ
+Niveau 5  (1pt) : +50 PV
+Niveau 6  (2pts): +30 DEF
+Niveau 7  (2pts): Soins +10%
+Niveau 8  (2pts): +30 ATQ
+Niveau 9  (2pts): +50 PV
+Niveau 10 (2pts): +30 DEF
+Niveau 11 (3pts): Soins +20% (total +30%)
+Niveau 12 (3pts): +50 ATQ
+Niveau 13 (3pts): +75 PV
+Niveau 14 (3pts): +40 DEF
+Niveau 15 (5pts): ULTIMATE - Regeneration Arcanique
+                  - Soin magique applique un buff
+                  - Regenere 10% PV max pendant 3 tours
+                  - Cooldown: 3 tours
+
+Stats totales: +140 ATQ, +225 PV, +130 DEF + passifs
+
+================================================================================
+                        ASSASSIN - BRANCHES
+================================================================================
+
+BRANCHE 1: EFFICACE (40 points total)
+------------------------------------------
+Niveau 1  (1pt) : +50 ATQ
+Niveau 2  (1pt) : +25 PV
+Niveau 3  (1pt) : +15 DEF
+Niveau 4  (1pt) : +50 ATQ
+Niveau 5  (1pt) : +25 PV
+Niveau 6  (2pts): +15% Crit
+Niveau 7  (2pts): +50 ATQ
+Niveau 8  (2pts): +25 PV
+Niveau 9  (2pts): +15 DEF
+Niveau 10 (2pts): +20% Crit (total +35%)
+Niveau 11 (3pts): +75 ATQ
+Niveau 12 (3pts): +50 PV
+Niveau 13 (3pts): +20 DEF
+Niveau 14 (3pts): Furtivite: Premier tour invisible
+Niveau 15 (5pts): ULTIMATE - Execution Parfaite
+                  - Premier coup du combat x3 degats
+                  - Ignore 50% DEF ennemi
+                  - Applique saignement garanti
+
+Stats totales: +275 ATQ, +125 PV, +50 DEF + passifs
+
+BRANCHE 2: POLYVALENCE (40 points total)
+------------------------------------------
+Niveau 1  (1pt) : +40 ATQ
+Niveau 2  (1pt) : +40 PV
+Niveau 3  (1pt) : +25 DEF
+Niveau 4  (1pt) : +40 ATQ
+Niveau 5  (1pt) : +40 PV
+Niveau 6  (2pts): +25 DEF
+Niveau 7  (2pts): Vol de vie +5%
+Niveau 8  (2pts): +40 ATQ
+Niveau 9  (2pts): +40 PV
+Niveau 10 (2pts): +25 DEF
+Niveau 11 (3pts): Soin apres kill +5%
+Niveau 12 (3pts): +50 ATQ
+Niveau 13 (3pts): +50 PV
+Niveau 14 (3pts): +30 DEF
+Niveau 15 (5pts): ULTIMATE - Danse Mortelle
+                  - Apres chaque kill: +20% ATQ (cumule)
+                  - Dure jusqu'a fin du combat
+                  - Max +100% ATQ
+
+Stats totales: +210 ATQ, +170 PV, +105 DEF + passifs
+
+BRANCHE 3: DEBUFF (40 points total)
+------------------------------------------
+Niveau 1  (1pt) : +30 ATQ
+Niveau 2  (1pt) : +50 PV
+Niveau 3  (1pt) : +30 DEF
+Niveau 4  (1pt) : +30 ATQ
+Niveau 5  (1pt) : +50 PV
+Niveau 6  (2pts): +30 DEF
+Niveau 7  (2pts): Poison: 10% chance (8% PV max, 2 tours)
+Niveau 8  (2pts): +30 ATQ
+Niveau 9  (2pts): +50 PV
+Niveau 10 (2pts): +30 DEF
+Niveau 11 (3pts): Poison: 25% chance (8% PV max, 2 tours)
+Niveau 12 (3pts): +50 ATQ
+Niveau 13 (3pts): +75 PV
+Niveau 14 (3pts): +40 DEF
+Niveau 15 (5pts): ULTIMATE - Lames Empoisonnees
+                  - Toutes les attaques appliquent poison
+                  - Poison: 10% PV max pendant 3 tours
+                  - Dure 5 tours, cooldown: 6 tours
+
+Stats totales: +140 ATQ, +225 PV, +130 DEF + passifs
+
+================================================================================
+                        ARCHER - BRANCHES
+================================================================================
+
+BRANCHE 1: EFFICACE (40 points total)
+------------------------------------------
+Niveau 1  (1pt) : +50 ATQ
+Niveau 2  (1pt) : +25 PV
+Niveau 3  (1pt) : +15 DEF
+Niveau 4  (1pt) : +50 ATQ
+Niveau 5  (1pt) : +25 PV
+Niveau 6  (2pts): +10% Crit
+Niveau 7  (2pts): +50 ATQ
+Niveau 8  (2pts): +25 PV
+Niveau 9  (2pts): +15 DEF
+Niveau 10 (2pts): +15% Crit (total +25%)
+Niveau 11 (3pts): +75 ATQ
+Niveau 12 (3pts): +50 PV
+Niveau 13 (3pts): +20 DEF
+Niveau 14 (3pts): Tir perforant: Ignore 30% DEF
+Niveau 15 (5pts): ULTIMATE - Fleche Ricochante
+                  - Premier coup rebondit sur 2 ennemis
+                  - 2e cible: 75% degats
+                  - 3e cible: 50% degats
+
+Stats totales: +275 ATQ, +125 PV, +50 DEF + passifs
+
+BRANCHE 2: ESQUIVE (40 points total)
+------------------------------------------
+Niveau 1  (1pt) : +40 ATQ
+Niveau 2  (1pt) : +40 PV
+Niveau 3  (1pt) : +25 DEF
+Niveau 4  (1pt) : +40 ATQ
+Niveau 5  (1pt) : +40 PV
+Niveau 6  (2pts): +25 DEF
+Niveau 7  (2pts): Esquive +5% par ennemi
+Niveau 8  (2pts): +40 ATQ
+Niveau 9  (2pts): +40 PV
+Niveau 10 (2pts): +25 DEF
+Niveau 11 (3pts): Survie: +30% esquive sous 30% PV
+Niveau 12 (3pts): +50 ATQ
+Niveau 13 (3pts): +50 PV
+Niveau 14 (3pts): +30 DEF
+Niveau 15 (5pts): ULTIMATE - Reflexes Parfaits
+                  - Esquive garantie pendant 2 tours
+                  - Contre-attaque apres esquive (50% degats)
+                  - Cooldown: 5 tours
+
+Stats totales: +210 ATQ, +170 PV, +105 DEF + passifs
+
+BRANCHE 3: DEBUFF (40 points total)
+------------------------------------------
+Niveau 1  (1pt) : +30 ATQ
+Niveau 2  (1pt) : +50 PV
+Niveau 3  (1pt) : +30 DEF
+Niveau 4  (1pt) : +30 ATQ
+Niveau 5  (1pt) : +50 PV
+Niveau 6  (2pts): +30 DEF
+Niveau 7  (2pts): Saignement +20% degats
+Niveau 8  (2pts): +30 ATQ
+Niveau 9  (2pts): +50 PV
+Niveau 10 (2pts): +30 DEF
+Niveau 11 (3pts): Saignement +2 tours (total 5 tours)
+Niveau 12 (3pts): +50 ATQ
+Niveau 13 (3pts): +75 PV
+Niveau 14 (3pts): +40 DEF
+Niveau 15 (5pts): ULTIMATE - Hemorragie Fatale
+                  - Saignement applique sur tous les ennemis
+                  - Degats: 15% PV max pendant 5 tours
+                  - Cooldown: 6 tours
+
+Stats totales: +140 ATQ, +225 PV, +130 DEF + passifs
+
+================================================================================
+                        BOUTIQUE DE COMPETENCES
+================================================================================
+
+ACCES:
+Menu principal → Option "Arbre de Competences" → Sous-menu "Acheter des points"
+
+INTERFACE:
+===== BOUTIQUE DE COMPETENCES =====
+
+Or disponible: 15,000
+
+Points de competence disponibles: 3
+Points de competence depenses: 12
+
+Prix actuel: 1,000 gold/point
+
+1. Acheter 1 point de competence (1,000 gold)
+2. Acheter 5 points de competence (5,000 gold) - Economie: 0 gold
+3. Acheter 10 points de competence (12,000 gold) - Economie: 3,000 gold
+4. Retour
+
+PRIX PROGRESSIF:
+- Points 1-5   : 500g/point
+- Points 6-10  : 1,000g/point
+- Points 11-15 : 2,000g/point
+- Points 16-20 : 3,000g/point
+- Points 21+   : 5,000g/point
+
+EXEMPLE:
+Acheter 10 points:
+- 5 premiers: 5 × 500g = 2,500g
+- 5 suivants: 5 × 1,000g = 5,000g
+- Total: 7,500g
+
+================================================================================
+                        INTERFACE ARBRE
+================================================================================
+
+MENU PRINCIPAL (apres niveau 100):
+===== MENU - Niveau 125 - Zone 13 =====
+Or: 8,500  |  PV: 2500/3000
+ATK: 450   |  DEF: 180
+
+[!] Points de competence disponibles: 3
+
+1. Explorer
+2. Inventaire
+3. Boutique
+4. Carte des zones
+5. Quetes
+6. ARBRE DE COMPETENCES ← NOUVEAU
+7. Sauvegarder
+8. Quitter
+
+MENU ARBRE DE COMPETENCES:
+===== ARBRE DE COMPETENCES - GUERRIER =====
+
+Points disponibles: 3
+Points depenses: 15/∞
+
+BERSERK [Niveau 8/15]
+├─ Niveau 1-5: COMPLETE ✓
+├─ Niveau 6-8: COMPLETE ✓
+├─ Niveau 9:   [DISPONIBLE] (2 points requis)
+├─ Niveau 10:  [VERROUILLE]
+└─ Niveau 15:  [ULTIMATE - VERROUILLE]
+
+POLYVALENCE [Niveau 3/15]
+├─ Niveau 1-3: COMPLETE ✓
+├─ Niveau 4:   [DISPONIBLE] (1 point requis)
+└─ Niveau 15:  [ULTIMATE - VERROUILLE]
+
+INVINCIBLE [Niveau 0/15]
+├─ Niveau 1:   [DISPONIBLE] (1 point requis)
+└─ Niveau 15:  [ULTIMATE - VERROUILLE]
+
+1. Ameliorer une branche
+2. Voir details d'une branche
+3. Acheter des points (Boutique)
+4. Reinitialiser l'arbre (2,000 gold)
+5. Retour
+
+DETAILS D'UNE BRANCHE:
+===== BERSERK - DETAILS =====
+
+Progression: 8/15 (53%)
+Points investis: 12/40
+
+NIVEAUX COMPLETES:
+✓ Niveau 1: +50 ATQ
+✓ Niveau 2: +25 PV
+✓ Niveau 3: +15 DEF
+✓ Niveau 4: +50 ATQ
+✓ Niveau 5: +25 PV
+✓ Niveau 6: +15% Crit
+✓ Niveau 7: +50 ATQ
+✓ Niveau 8: Rage: +10% ATQ sous 50% PV
+
+PROCHAIN NIVEAU:
+→ Niveau 9: +25 PV (2 points requis)
+
+ULTIMATE (Niveau 15):
+→ Furie du Berserker (5 points requis)
+   - Double les degats pendant 2 tours
+   - Cooldown: 5 tours
+   - Perd 20% PV max a l'activation
+
+Stats actuelles: +150 ATQ, +50 PV, +15 DEF, +15% Crit + Rage
+
+1. Ameliorer (depenser 2 points)
+2. Retour
+
+================================================================================
+                        REINITIALISATION
+================================================================================
+
+COUT: 2,000 gold
+
+CONFIRMATION:
+===== REINITIALISER L'ARBRE =====
+
+Tu es sur de vouloir reinitialiser ton arbre de competences?
+
+Points actuellement depenses: 15
+Points qui seront restitues: 15
+
+Cout: 2,000 gold
+Or actuel: 8,500 gold
+
+ATTENTION: Cette action est irreversible!
+
+1. Confirmer la reinitialisation
+2. Annuler
+
+APRES REINITIALISATION:
+- Tous les points sont restitues
+- Toutes les ameliorations sont perdues
+- Les stats reviennent a la normale
+- Les ultimates sont verrouilles
+
+================================================================================
+                        PROGRESSION TYPE
+================================================================================
+
+NIVEAU 100 → 110:
+- Niveau 100: Vainc le boss → Deblocage arbre
+- Niveau 105: +1 point (niveau) = 1 point total
+- Niveau 110: +1 point (niveau) = 2 points total
+- Achete 3 points (1,500g) = 5 points total
+- Investit dans Berserk niveau 1-5
+
+NIVEAU 110 → 150:
+- Niveaux: +8 points
+- Achats:  +10 points (10,000g)
+- Quetes:  +2 points
+- Defis:   +5 points
+- Total:   25 points
+- Investit: Berserk 1-10 + Polyvalence 1-5
+
+NIVEAU 150 → 200:
+- Niveaux: +10 points
+- Achats:  +15 points (30,000g)
+- Quetes:  +2 points
+- Defis:   +5 points
+- Total:   32 points supplementaires
+- Investit: Complete Berserk (40pts) OU 2 branches partielles
+
+================================================================================
+                        ECONOMIE DU SYSTEME
+================================================================================
+
+SOURCES D'OR (101-200):
+- Combats normaux: 50-200g par combat
+- Boss de zone: 1,000g
+- Quetes: 500-2,000g
+- Vente equipements: 100-5,000g
+- Defis de zone: Pas d'or (donne 1 point)
+
+DEPENSES:
+- Points de competence: 500-5,000g par point
+- Equipements Mythiques: 5,000-10,000g
+- Equipements Divins: 10,000-20,000g
+- Potions: 15-30g
+- Reset arbre: 2,000g
+
+FARM RECOMMANDE:
+Pour maxer 1 branche (40 points):
+- 20 points via niveaux (gratuit)
+- 20 points via achat ≈ 40,000g
+- Environ 200-300 combats de farm
+- Ou 20-40 boss de zone
+
+STRATEGIE ECONOMIQUE:
+1. Priorite: Acheter des points pour la branche principale
+2. Secondaire: Acheter equipements Mythiques
+3. Tertiaire: Diversifier dans d'autres branches
+
+================================================================================
+                        NOUVELLES ZONES (11-20)
+================================================================================
+
+Zone 11: Citadelle Maudite      (Niv 101-110)
+- Monstres: Chevaliers Maudits, Spectres, Golems
+- Boss: Seigneur de la Citadelle
+- Defi: Tuer 50 Chevaliers Maudits
+
+Zone 12: Marais Toxique         (Niv 111-120)
+- Monstres: Crapauds Geants, Serpents Venimeux, Zombies Putrides
+- Boss: Hydre Toxique
+- Defi: Tuer 50 Serpents Venimeux
+
+Zone 13: Foret Petrifiee        (Niv 121-130)
+- Monstres: Arbres Vivants, Gargouilles, Basilics
+- Boss: Gardien de la Foret
+- Defi: Tuer 50 Gargouilles
+
+Zone 14: Desert de Cendres      (Niv 131-140)
+- Monstres: Scorpions de Feu, Elementaires de Cendre, Momies
+- Boss: Pharaon Maudit
+- Defi: Tuer 50 Scorpions de Feu
+
+Zone 15: Catacombes Oubliees    (Niv 141-150)
+- Monstres: Liches, Squelettes Anciens, Ames Perdues
+- Boss: Archimage Liche
+- Defi: Tuer 50 Squelettes Anciens
+
+Zone 16: Pic Glace              (Niv 151-160)
+- Monstres: Yetis, Elementaires de Glace, Loups Arctiques
+- Boss: Roi des Glaces
+- Defi: Tuer 50 Yetis
+
+Zone 17: Temple Englouti        (Niv 161-170)
+- Monstres: Tritons, Krakens, Sirenes
+- Boss: Leviathan
+- Defi: Tuer 50 Tritons
+
+Zone 18: Faille Dimensionnelle  (Niv 171-180)
+- Monstres: Demons Majeurs, Aberrations, Entites du Vide
+- Boss: Seigneur Demoniaque
+- Defi: Tuer 50 Demons Majeurs
+
+Zone 19: Palais Celeste         (Niv 181-190)
+- Monstres: Anges Dechus, Gardiens Celestes, Cherubins Corrompus
+- Boss: Archange Dechu
+- Defi: Tuer 50 Anges Dechus
+
+Zone 20: Antre du Dragon        (Niv 191-200)
+- Monstres: Dragonneaux, Wyvernes, Drakes
+- Boss: DRAGON (Boss Final)
+- Defi: Tuer 50 Dragonneaux
+
+================================================================================
+                        BOSS NIVEAU 100
+================================================================================
+
+PROPOSITION: ROI DECHU
+
+STATISTIQUES:
+- PV: 15,000
+- ATQ: 200
+- DEF: 100
+- Crit: 20%
+
+PHASES DE COMBAT:
+
+PHASE 1 (100% - 60% PV):
+- Attaques normales
+- Invoque 2 Gardes Royaux (3,000 PV chacun)
+- Les gardes reviennent tous les 5 tours
+
+PHASE 2 (60% - 30% PV):
+- ATQ +30%
+- Attaque de zone: Frappe tous les joueurs (70% degats)
+- Cooldown: 3 tours
+- Invoque 3 Gardes Royaux
+
+PHASE 3 (30% - 0% PV):
+- ATQ +50%
+- Crit +20% (total 40%)
+- Attaque de zone tous les 2 tours
+- Invoque 4 Gardes Royaux
+- Rage: +2% ATQ par 1% PV perdu
+
+COMPETENCES SPECIALES:
+- Ordre Royal: Tous les gardes attaquent en meme temps
+- Bouclier Royal: Immunite pendant 1 tour (tous les 10 tours)
+- Execution: Si joueur < 20% PV, degats x2
+
+RECOMPENSES:
+- 5,000 XP
+- 2,000 gold
+- 1 Equipement Mythique garanti
+- Deblocage de l'Arbre de Competences
+- Acces aux zones 11-20
+
+================================================================================
+                        BOSS NIVEAU 200 - DRAGON
+================================================================================
+
+STATISTIQUES:
+- PV: 50,000
+- ATQ: 400
+- DEF: 200
+- Crit: 30%
+
+PHASES DE COMBAT:
+
+PHASE 1 (100% - 70% PV):
+- Attaques normales
+- Souffle de Feu: Attaque de zone (80% degats)
+- Cooldown: 4 tours
+- Vol: Esquive garantie pendant 1 tour (tous les 8 tours)
+
+PHASE 2 (70% - 40% PV):
+- ATQ +40%
+- Souffle de Feu tous les 3 tours
+- Brulure: 50% chance d'appliquer brulure (10% PV max, 3 tours)
+- Invoque 2 Drakes (8,000 PV chacun)
+
+PHASE 3 (40% - 20% PV):
+- ATQ +60%
+- Crit +20% (total 50%)
+- Souffle de Feu tous les 2 tours
+- Nova de Feu: Attaque tous les ennemis + brulure garantie
+- Cooldown: 5 tours
+- Invoque 3 Drakes
+
+PHASE 4 (20% - 0% PV):
+- ATQ +100%
+- Crit +30% (total 60%)
+- Rage du Dragon: Double attaque chaque tour
+- Souffle de Feu chaque tour
+- Nova de Feu tous les 3 tours
+- Regeneration: +5% PV max par tour
+- Invoque 4 Drakes
+
+COMPETENCES SPECIALES:
+- Ecailles de Dragon: -30% degats recus
+- Rugissement: Reduit ATQ joueur de 30% pendant 2 tours
+- Griffes Dechirantes: Applique saignement (15% PV max, 5 tours)
+- Envol: Immunite pendant 2 tours, puis attaque aerienne (x2 degats)
+
+RECOMPENSES:
+- 20,000 XP
+- 10,000 gold
+- 3 Equipements Divins garantis
+- Titre: "Tueur de Dragon"
+- Acces a la classe cachee Satan (si pas deja debloquee)
+- FIN DU JEU (possibilite de continuer en mode farm)
+
+================================================================================
+                        NOUVEAUX EQUIPEMENTS
+================================================================================
+
+RARETE ETENDUE (101-200):
+
+MYTHIQUE (Zones 11-15):
+- ARME: 800 ATQ, 35% Crit, Effet special puissant
+- ARMURE: 2,000 PV, 200 DEF, 35% Reduction, Effet special
+- ACCESSOIRE: 500 ATQ, 800 PV, 80 DEF, Effet special unique
+
+DIVIN (Zones 16-20):
+- ARME: 1,600 ATQ, 45% Crit, 2 Effets speciaux
+- ARMURE: 4,000 PV, 400 DEF, 45% Reduction, 2 Effets speciaux
+- ACCESSOIRE: 1,000 ATQ, 1,600 PV, 160 DEF, 2 Effets speciaux
+
+EFFETS SPECIAUX MYTHIQUES:
+- Fureur: +50% ATQ pendant 3 tours apres un kill
+- Immortalite: Survie a 1 PV (1 fois par combat)
+- Vampirisme: Vol de vie 25%
+- Regeneration: +5% PV max par tour
+- Riposte: Contre-attaque apres avoir recu des degats (50% degats)
+
+EFFETS SPECIAUX DIVINS:
+- Omnipotence: +100% ATQ pendant 5 tours (1 fois par combat)
+- Resurrection: Revie avec 50% PV (1 fois par combat)
+- Drain Absolu: Vol de vie 50%
+- Regeneration Divine: +10% PV max par tour
+- Vengeance: Contre-attaque x2 degats apres avoir recu des degats
+
+================================================================================
+                        AVANTAGES DU SYSTEME
+================================================================================
+
+✓ REJOUABILITE:
+  - Farm d'or = plus de points
+  - Plusieurs builds possibles
+  - Reset pour tester d'autres branches
+
+✓ CHOIX STRATEGIQUES:
+  - Investir dans 1 branche ou plusieurs?
+  - Prioriser les stats ou les passifs?
+  - Debloquer les ultimates ou diversifier?
+
+✓ PROGRESSION CONTINUE:
+  - Toujours quelque chose a debloquer
+  - Objectif clair apres niveau 100
+  - Motivation pour farm
+
+✓ RECOMPENSE L'EXPLORATION:
+  - Quetes donnent des points
+  - Defis de zone donnent des points
+  - Boss donnent de l'or pour acheter des points
+
+✓ FLEXIBILITE:
+  - Reset possible si erreur
+  - Pas de mauvais choix definitif
+  - Adaptation selon le style de jeu
+
+✓ ENDGAME CONTENT:
+  - Objectif long terme (maxer les branches)
+  - Defis de zone pour les completionnistes
+  - Dragon comme boss final epique
+
+================================================================================
+                        PLAN D'IMPLEMENTATION
+================================================================================
+
+PHASE 1: SYSTEME DE BASE (Priorite: HAUTE)
+- Creer la classe ArbreCompetences
+- Creer la classe Competence
+- Ajouter les proprietes au joueur (points, branches)
+- Implementer le systeme de points (gain par niveau)
+- Sauvegarder/Charger l'arbre
+
+PHASE 2: INTERFACE (Priorite: HAUTE)
+- Menu "Arbre de Competences"
+- Affichage des branches
+- Depenser des points
+- Voir les details
+
+PHASE 3: EFFETS DES COMPETENCES (Priorite: MOYENNE)
+- Appliquer les bonus de stats
+- Implementer les passifs simples (Crit, Regen, etc.)
+- Implementer les ultimates
+
+PHASE 4: BOUTIQUE (Priorite: MOYENNE)
+- Achat de points avec or
+- Prix progressif
+- Integration au menu
+
+PHASE 5: QUETES ET DEFIS (Priorite: BASSE)
+- Creer les quetes speciales
+- Implementer les defis de zone
+- Recompenses en points
+
+PHASE 6: NOUVELLES ZONES (Priorite: BASSE)
+- Creer les zones 11-20
+- Nouveaux monstres
+- Boss de zone
+- Equipements Mythiques/Divins
+
+PHASE 7: BOSS NIVEAU 100 (Priorite: MOYENNE)
+- Creer le Roi Dechu
+- Phases de combat
+- Deblocage de l'arbre
+
+PHASE 8: BOSS NIVEAU 200 (Priorite: BASSE)
+- Ameliorer le Dragon
+- Phases de combat
+- Recompenses finales
+
+================================================================================
+                        QUESTIONS EN SUSPENS
+================================================================================
+
+1. CLASSE SATAN:
+   - Arbre de competences pour Satan?
+   - Branches specifiques ou generiques?
+   - Deblocage special?
+
+2. EQUILIBRAGE:
+   - Les stats sont-elles equilibrees entre les branches?
+   - Les ultimates sont-ils trop puissants?
+   - Le cout en points est-il juste?
+
+3. INTERFACE:
+   - Comment afficher l'arbre en console de maniere claire?
+   - Utiliser des caracteres ASCII pour les branches?
+   - Couleurs pour les niveaux completes/disponibles/verrouilles?
+
+4. SAUVEGARDE:
+   - Format de sauvegarde pour l'arbre?
+   - Compatibilite avec les anciennes sauvegardes?
+   - Migration des donnees?
+
+5. TUTORIEL:
+   - Expliquer le systeme au joueur?
+   - Message au deblocage de l'arbre?
+   - Guide dans le jeu?
+
+6. SYNERGIES:
+   - Bonus si plusieurs branches maxees?
+   - Competences qui interagissent entre elles?
+   - Combos speciaux?
+
+7. LIMITE:
+   - Peut-on maxer toutes les branches?
+   - Limite de points totaux?
+   - Ou farm illimite d'or = points illimites?
+
+8. DIFFICULTE:
+   - Les monstres 101-200 sont-ils assez forts?
+   - Le Dragon est-il un vrai defi?
+   - Besoin d'ajuster les multiplicateurs?
+
+================================================================================
+                        NOTES DE CONCEPTION
+================================================================================
+
+PHILOSOPHIE:
+- L'arbre doit etre une recompense, pas une obligation
+- Le joueur doit pouvoir finir le jeu sans l'arbre (niveau 1-100)
+- L'arbre ajoute de la profondeur pour les joueurs investis
+- Pas de mauvais choix definitif (reset possible)
+
+EQUILIBRAGE:
+- Chaque branche doit etre viable
+- Pas de branche "obligatoire"
+- Les ultimates doivent etre puissants mais pas game-breaking
+- Le cout en points doit encourager la specialisation
+
+PROGRESSION:
+- Debut lent (peu de points)
+- Acceleration au milieu (quetes + defis)
+- Farm en fin de jeu (achat de points)
+- Objectif long terme (maxer plusieurs branches)
+
+ECONOMIE:
+- L'or doit avoir de la valeur
+- Choix entre equipements et points
+- Farm rentable mais pas obligatoire
+- Reset abordable pour experimenter
+
+INTERFACE:
+- Simple et claire
+- Pas de confusion sur les prerequis
+- Feedback immediat sur les ameliorations
+- Indicateurs visuels (couleurs, symboles)
+
+================================================================================
+                        CONCLUSION
+================================================================================
+
+Ce systeme d'arbre de competences transforme le jeu en ajoutant:
+- Une nouvelle dimension de progression
+- Des choix strategiques significatifs
+- Un objectif long terme apres le niveau 100
+- De la rejouabilite via differentes builds
+- Un vrai endgame content
+
+Le deblocage apres le boss niveau 100 cree un moment "wow" et donne une raison
+de continuer l'aventure jusqu'au niveau 200 et le Dragon.
+
+Avec 40 points necessaires pour maxer une branche, le joueur doit faire des
+choix strategiques et investir du temps (ou de l'or) pour optimiser son build.
+
+Les ultimates au niveau 15 de chaque branche offrent des competences uniques
+qui changent le gameplay et recompensent l'investissement.
+
+Le systeme est flexible (reset possible), equilibre (toutes les branches
+viables), et extensible (facile d'ajouter de nouvelles branches ou competences).
+
+================================================================================
+                        FIN DU DOCUMENT
+================================================================================
+
+Version: 1.0
+Date: Mars 2026
+Auteur: Ryf Frederic
+Statut: Concept complet - Pret pour implementation
+
